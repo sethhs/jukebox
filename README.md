@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <b>A free FL Studio instrument that writes calm, game-soundtrack-style songs with one click.</b><br>
-  Drop a disc in the jukebox for its sound. Every song is new.
+  <b>Minecraft Jukebox VST3 Instrument for FL Studio.</b><br>
+  Drop in a disc, click once, and drag the whole song straight into your project.
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@ Every song is also saved as an FL Studio piano roll script.
 | --- | --- |
 | The plugin | `C:\Program Files\Common Files\VST3\Jukebox.vst3` |
 | Your songs (.mid) | `Documents\Jukebox` |
-| The standalone app and uninstaller | `C:\Program Files\Jukebox` |
+| The standalone app, uninstaller and licence notices | `C:\Program Files\Jukebox` |
 | The piano roll script | `Documents\Image-Line\FL Studio\Settings\Piano roll scripts\Jukebox song.pyscript` |
 
 ## FAQ
@@ -115,8 +115,11 @@ To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php
 | `source/plugin_editor.cpp` | The jukebox, the disc shelf and the panel |
 | `source/disc_styles.h` | Each disc's sound and the instruments it plays |
 | `source/learned_style.h` | Chord and melody statistics the song writer draws from |
-| `source/sprites.h` | The pixel art |
+| `source/sprites.h` | The disc, note and lever pixel art |
+| `assets/` | The jukebox block textures |
+| `docs/` | The banner and screenshot in this README |
 | `installer/jukebox.iss` | The installer |
+| `installer/THIRD-PARTY.txt` | Credits for JUCE and the Minecraft textures, installed with the plugin |
 | `installer/build.ps1` | Builds the plugin and the installer |
 
 </details>
