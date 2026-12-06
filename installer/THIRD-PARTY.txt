@@ -1,0 +1,7 @@
+Jukebox is free. It's built with, and ships, these from other people:
+
+- JUCE (AGPL-3.0) - the audio plugin framework. Source: https://github.com/juce-framework/JUCE
+- Minecraft textures (jukebox and music discs) - owned by Mojang Synergies AB. https://www.minecraft.net
+
+Jukebox isn't affiliated with or endorsed by Mojang, Microsoft or Image-Line.
+The songs it writes are generated from scratch, and they're yours.
