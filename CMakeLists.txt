@@ -10,12 +10,12 @@ else()
 endif()
 
 juce_add_plugin(Jukebox
-    COMPANY_NAME "buyorbealoser"
+    COMPANY_NAME "Jukebox"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
-    PLUGIN_MANUFACTURER_CODE Bobs
+    PLUGIN_MANUFACTURER_CODE Jkbx
     PLUGIN_CODE Jbox
     FORMATS VST3 Standalone
     VST3_CATEGORIES Instrument Synth
