@@ -539,34 +539,11 @@ void JukeboxEditor::paint(Graphics& g)
 {
     if (background.getWidth() != getWidth() || background.getHeight() != getHeight())
     {
-        struct Stop { float y; uint32 left, right; };
-        static constexpr Stop stops[] = { { 18, 0xff343947, 0xff363c4d }, { 72, 0xff3e4658, 0xff3f4a5e },
-                                           { 126, 0xff455065, 0xff45526b }, { 180, 0xff485871, 0xff4a5d78 },
-                                           { 234, 0xff4f617b, 0xff4f698e }, { 288, 0xff536985, 0xff53719a },
-                                           { 342, 0xff566c8c, 0xff57759f }, { 396, 0xff586f92, 0xff58759d },
-                                           { 450, 0xff597196, 0xff58759d }, { 558, 0xff5e749b, 0xff5d7aa2 } };
-        auto at = [](float y, bool right)
-        {
-            const auto pick = [right](const Stop& s)
-            {
-                const Colour c(right ? s.right : s.left);
-                return Colour((uint8) (c.getRed() * 0.6f), (uint8) (c.getGreen() * 0.62f), (uint8) (c.getBlue() * 0.7f));
-            };
-            if (y <= stops[0].y) return pick(stops[0]);
-            for (size_t i = 1; i < std::size(stops); ++i)
-                if (y <= stops[i].y)
-                    return pick(stops[i - 1]).interpolatedWith(pick(stops[i]), (y - stops[i - 1].y) / (stops[i].y - stops[i - 1].y));
-            return pick(stops[std::size(stops) - 1]);
-        };
         background = Image(Image::RGB, getWidth(), getHeight(), false);
         Graphics bg(background);
-        for (int y = 0; y < getHeight(); ++y)
-        {
-            bg.setGradientFill(ColourGradient(at((float) y, false), (float) leftPad + 30.0f, 0.0f,
-                                              at((float) y, true), (float) leftPad + 210.0f, 0.0f, false));
-            bg.fillRect(0, y, getWidth(), 1);
-        }
         const float w = (float) getWidth(), h = (float) getHeight();
+        bg.setGradientFill(ColourGradient(Colour(0xff1d233d), 0.0f, 0.0f, Colour(0xff222b46), 0.0f, h, false));
+        bg.fillAll();
         bg.setGradientFill(ColourGradient(Colours::black.withAlpha(0.92f), w, h * 0.45f,
                                           Colours::transparentBlack, w * 0.3f, h * 0.6f, false));
         bg.fillAll();
